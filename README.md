@@ -44,7 +44,7 @@ SpotHere 是一款面向 iPhone / iPad 的全局虚拟定位工具，通过 Trol
    - 两个组件都仅持有完成上述功能所必需的最少权限。
 
 3. **坐标系纠偏**
-   不同地图服务使用不同坐标体系（WGS-84 / GCJ-02 / BD-09）。SpotHere 在本地完成数学换算，不把坐标发送到任何外部服务器。
+   不同地图服务使用不同坐标体系（WGS-84 / GCJ-02 / BD-09）。SpotHere 在本地完成数学换算；除用户主动触发的地图检索与分享链接解析外，不会向外部服务器上传位置坐标。
 
 4. **地图显示**
    内置轻量瓦片地图，仅在用户打开 App 或拖动地图时向公开地图瓦片服务请求地图图片；不使用系统地图框架，也不上传用户位置。
@@ -72,20 +72,33 @@ SpotHere 正是面向这一机制设计：iOS 15.0 – 17.0 可直接用 TrollSt
 
 | 权限 | 用途 |
 |---|---|
-| `com.apple.locationd.simulation`（Entitlement） | 系统级定位模拟能力，由 TrollStore 注入，仅本 App 与其分享扩展持有 |
-| App Group（Entitlement） | 主 App 与分享扩展之间传递待处理的分享坐标 |
+| `com.apple.locationd.simulation`（Entitlement） | 系统级定位模拟能力，由 TrollStore / TrollStore Lite 注入，仅本 App 与其分享扩展持有 |
+| `com.apple.locationd.effective_bundle`（Entitlement） | 使系统定位服务以本 App 作为定位模拟的生效来源 |
+| `platform-application`（Entitlement） | 平台应用标识，配合上述系统级定位模拟权限 |
+| `com.apple.private.security.container-required = false`（Entitlement） | 解除容器强制约束，配合主 App 与分享扩展之间的跨进程通信 |
+| `com.apple.security.application-groups`（Entitlement） | 主 App 与分享扩展之间传递待处理的分享坐标 |
 | 定位使用授权（When In Use） | 打开时显示当前实际位置、停止模拟后恢复真实位置 |
 | 网络访问 | 加载地图瓦片、解析用户主动分享的地图短链与地址文字 |
 
+> 主 App 与分享扩展持有完全相同的上述 5 项 entitlements；可在解压后的 `Info.plist` 与签名信息中逐项核对。
+
 **明确不具备的行为**
 
-- 无授权码 / 激活服务器，无账号体系，无联网校验，离线即可使用核心功能
+- 无授权码 / 激活服务器，无账号体系，无联网校验，定位模拟核心功能不依赖服务器
 - 无第三方 SDK、无广告组件、无统计埋点、无崩溃上报
 - 不读取通讯录、短信、照片、通话记录、设备标识或账号信息
 - 不后台常驻、不自启动、不修改系统文件
 - 剪贴板内容仅在用户主动点击「从剪贴板」按钮时读取一次，不监听剪贴板变化
 
-**联网范围**：仅高德地图瓦片服务，以及用户主动粘贴的地图分享短链跳转目标。除此之外不与任何服务器通信。
+**联网范围**：仅以下公开地图服务与用户主动触发的请求，除此之外不与任何服务器通信：
+
+| 用途 | 目标域名 | 触发时机 |
+|---|---|---|
+| 地图瓦片 | `webrd0*.is.autonavi.com`（高德） | 打开 App、拖动或缩放地图时 |
+| 地点 / 地址识别 | `www.amap.com`（高德）、`map.baidu.com`（百度）、`photon.komoot.io`（Photon 公开地理编码） | 仅当用户点「识别」或输入地址文字时，发送输入的关键词 |
+| 分享短链解析 | 用户主动粘贴或分享的地图链接跳转目标 | 跟随重定向读取坐标参数 |
+
+以上请求不携带设备标识、账号信息或通讯录等隐私数据；不支持、也不启用任何授权服务器、统计或崩溃上报服务。
 
 ---
 
@@ -93,10 +106,10 @@ SpotHere 正是面向这一机制设计：iOS 15.0 – 17.0 可直接用 TrollSt
 
 任何用户或 AI 助手都可以直接下载 Releases 中的 `.ipa` 做静态检查，无需源码：
 
-- 解压 `.ipa`，查看 `Payload/SpotHere.app/Info.plist` 与 `PlugIns/VLAction.appex/Info.plist`，可核对权限与联网声明
+- 解压 `.ipa`，查看 `Payload/SpotHere.app/Info.plist` 与 `PlugIns/VLAction.appex/Info.plist`，可核对权限与 URL Scheme 声明
 - 检查主程序与分享扩展的 entitlements，仅包含上表列出的项目
 - 检查动态库依赖：不依赖任何第三方 `.dylib` 或框架
-- 检查二进制字符串：无外部授权 / 上报 / 统计域名
+- 检查二进制中的网络请求域名：仅包含上表列出的公开地图服务，无授权 / 上报 / 统计域名
 
 ---
 
