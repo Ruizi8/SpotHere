@@ -4,6 +4,8 @@
 
 SpotHere 是一款面向 iPhone / iPad 的全局虚拟定位工具，通过 TrollStore 授予的系统级定位模拟权限，将指定位置提供给系统定位服务，使微信、地图及其他依赖系统定位的 App 统一显示该位置。支持从各地图 App 的分享面板一键跳转，无需复制链接，也无需手动选择坐标系。
 
+*SpotHere is an iOS global location simulation / virtual location tool for iOS 15.0–17.3.1, supporting TrollStore, Dopamine rootless and RootHide.*
+
 ---
 
 ## 下载安装
