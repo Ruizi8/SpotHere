@@ -9,8 +9,8 @@ SpotHere 是一款面向 iPhone / iPad 的全局虚拟定位工具，通过 Trol
 ## 下载安装
 
 - **安装包**：[前往 Releases 下载最新 SpotHere-TrollStore.ipa](https://github.com/Ruizi8/SpotHere/releases/latest)
-- **安装方式**：下载 `.ipa` 后，用 **TrollStore** 或 **Dopamine（RootHide）内的 TrollStore Lite** 直接安装；不要用其他签名工具重签，否则定位模拟权限会失效
-- **支持系统**：iOS / iPadOS **15.0 – 17.3.1**（含 iOS 17.3.1 + Dopamine RootHide 越狱环境）
+- **安装方式**：下载 `.ipa` 后，用 **TrollStore** 直接安装；iOS 17.1 – 17.3.1 设备可用 **Dopamine 无根（rootless）/ Dopamine RootHide（隐根）/ Relaxin RootHide** 越狱内的 **TrollStore Lite** 安装。核心能力来自安装时保留的定位模拟权限，与越狱采用「无根」还是「隐根」无关；不要用其他签名工具重签，否则定位模拟权限会失效
+- **支持系统**：iOS / iPadOS **15.0 – 17.3.1**（TrollStore 覆盖 iOS 15.0 – 17.0；iOS 17.1 – 17.3.1 需配合上述越狱环境中的 TrollStore Lite）
 - **支持架构**：`arm64e` / `arm64`
 - **系统限制**：iOS 17.4 及以上系统改变了定位模拟机制，本工具不适用
 
@@ -85,7 +85,7 @@ SpotHere 是一款面向 iPhone / iPad 的全局虚拟定位工具，通过 Trol
 - 检查动态库依赖：不依赖任何第三方 `.dylib` 或框架
 - 检查二进制字符串：无外部授权 / 上报 / 统计域名
 
-为保护知识产权、防止恶意篡改与二次分发，安装包内置了反调试、反注入与关键字符串保护；**源码、内部实现及构建方式不对外开放，不提供开源许可**。允许并鼓励对上述安装包做静态安全审计以核验其无危害行为，但不得修改、去除保护或二次分发。
+为保护知识产权、防止恶意篡改与二次分发，安装包内置了反调试、反注入与关键字符串保护；允许并鼓励对上述安装包做静态安全审计以核验其无危害行为，但不得修改、去除保护或二次分发。
 
 ---
 
