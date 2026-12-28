@@ -426,14 +426,19 @@ static void VLDarwinApplyCallback(CFNotificationCenterRef center, void *observer
 - (void)consumePendingShareCoordinate {
     NSUserDefaults *group = [[NSUserDefaults alloc] initWithSuiteName:VLAppGroupIdentifier];
     if (![group boolForKey:VLPendingApplyKey]) return;
+    if (![group objectForKey:VLPendingLatitudeKey] || ![group objectForKey:VLPendingLongitudeKey]) return;
     double lat = [group doubleForKey:VLPendingLatitudeKey];
     double lon = [group doubleForKey:VLPendingLongitudeKey];
     NSInteger system = [group integerForKey:VLPendingSystemKey];
+    [group removeObjectForKey:VLPendingLatitudeKey];
+    [group removeObjectForKey:VLPendingLongitudeKey];
+    [group removeObjectForKey:VLPendingSystemKey];
     [group setBool:NO forKey:VLPendingApplyKey];
     [group synchronize];
-    if (!CLLocationCoordinate2DIsValid(CLLocationCoordinate2DMake(lat, lon))) return;
+    CLLocationCoordinate2D incoming = CLLocationCoordinate2DMake(lat, lon);
+    if (!CLLocationCoordinate2DIsValid(incoming) || (lat == 0 && lon == 0)) return;
 
-    CLLocationCoordinate2D gcj = [VLCoordinate convert:CLLocationCoordinate2DMake(lat, lon)
+    CLLocationCoordinate2D gcj = [VLCoordinate convert:incoming
                                             fromSystem:(VLCoordinateSystem)system
                                               toSystem:VLCoordinateSystemGCJ02];
     [self setPinAtCoordinate:gcj];
