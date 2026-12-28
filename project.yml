@@ -1,0 +1,59 @@
+name: SpotHere
+options:
+  bundleIdPrefix: com.Ruiz1
+  deploymentTarget:
+    iOS: 15.0
+settings:
+  base:
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: NO
+    IPHONEOS_DEPLOYMENT_TARGET: 15.0
+
+targets:
+  SpotHere:
+    type: application
+    platform: iOS
+    sources:
+      - path: Assets.xcassets
+      - path: Sources/main.m
+      - path: Sources/AppDelegate.h
+      - path: Sources/AppDelegate.m
+      - path: Sources/VLConstants.h
+      - path: Sources/VLCoordinate.h
+      - path: Sources/VLCoordinate.m
+      - path: Sources/VLLocationBridge.h
+      - path: Sources/VLLocationBridge.m
+      - path: Sources/VLTileMapView.h
+      - path: Sources/VLTileMapView.m
+      - path: Sources/VLMapViewController.h
+      - path: Sources/VLMapViewController.m
+    settings:
+      base:
+        INFOPLIST_FILE: Config/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.Ruiz1.spothere
+        PRODUCT_NAME: SpotHere
+        CODE_SIGN_ENTITLEMENTS: Config/SpotHere.entitlements
+    dependencies:
+      - target: VLAction
+        embed: true
+        codeSign: false
+
+  VLAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Action/VLActionViewController.h
+      - path: Action/VLActionViewController.m
+      - path: Sources/VLConstants.h
+      - path: Sources/VLCoordinate.h
+      - path: Sources/VLCoordinate.m
+    settings:
+      base:
+        INFOPLIST_FILE: Config/ActionInfo.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.Ruiz1.spothere.vlaction
+        PRODUCT_NAME: VLAction
+        CODE_SIGN_ENTITLEMENTS: Config/VLAction.entitlements

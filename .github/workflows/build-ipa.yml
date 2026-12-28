@@ -1,0 +1,67 @@
+name: Build TrollStore IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen and ldid
+        run: |
+          brew install xcodegen ldid
+          xcodegen --version
+          ldid || true
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned .app
+        run: |
+          xcodebuild clean build \
+            -project SpotHere.xcodeproj \
+            -scheme SpotHere \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Sign with ldid and package IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/SpotHere.app"
+          test -d "$APP"
+          test -f "$APP/PlugIns/VLAction.appex/VLAction"
+
+          # 主程序注入 com.apple.locationd.simulation 等私有权限
+          ldid -SConfig/SpotHere.entitlements "$APP/SpotHere"
+          # 分享扩展仅注入 App Group 权限
+          ldid -SConfig/VLAction.entitlements "$APP/PlugIns/VLAction.appex/VLAction"
+
+          echo "=== Main entitlements ==="
+          ldid -e "$APP/SpotHere"
+          echo "=== Extension entitlements ==="
+          ldid -e "$APP/PlugIns/VLAction.appex/VLAction"
+
+          rm -rf stage dist
+          mkdir -p stage/Payload dist
+          cp -R "$APP" stage/Payload/
+          (cd stage && zip -qry "../dist/SpotHere-TrollStore.ipa" Payload)
+          ls -lh dist/
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpotHere-TrollStore-IPA
+          path: dist/*.ipa
+          if-no-files-found: error
+          retention-days: 30
