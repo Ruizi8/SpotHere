@@ -4,14 +4,14 @@
 
 SpotHere 是一款面向 iPhone / iPad 的全局虚拟定位工具，通过 TrollStore 授予的系统级定位模拟权限，将指定位置提供给系统定位服务，使微信、地图及其他依赖系统定位的 App 统一显示该位置。支持从各地图 App 的分享面板一键跳转，无需复制链接，也无需手动选择坐标系。
 
-*SpotHere is an iOS global location simulation tool for iOS 15.0–17.3.1, installable via TrollStore or TrollStore Lite in Dopamine rootless / RootHide.*
+*SpotHere is an iOS global location simulation tool for iOS 15.0–17.3.1, installable via TrollStore or TrollStore Lite in Dopamine rootless / Dopamine RootHide.*
 
 ---
 
 ## 下载安装
 
 - **安装包**：[前往 Releases 下载最新 SpotHere-TrollStore.ipa](https://github.com/Ruizi8/SpotHere/releases/latest)
-- **安装方式**：下载 `.ipa` 后，用 **TrollStore** 直接安装；iOS 17.0.1 – 17.3.1 设备可用 **Dopamine 无根（rootless）/ Dopamine RootHide（隐根）/ Relaxin RootHide** 越狱内的 **TrollStore Lite** 安装。核心能力来自安装时保留的定位模拟权限，与越狱采用「无根」还是「隐根」无关；不要用其他签名工具重签，否则定位模拟权限会失效
+- **安装方式**：下载 `.ipa` 后，用 **TrollStore** 直接安装；iOS 17.0.1 – 17.3.1 设备可用 **Dopamine rootless（无根）/ Dopamine RootHide（隐根）/ Relaxin RootHide（隐根）** 越狱内的 **TrollStore Lite** 安装。核心能力来自安装时保留的定位模拟权限，与越狱采用「无根」还是「隐根」无关；不要用其他签名工具重签，否则定位模拟权限会失效
 - **支持系统**：iOS / iPadOS **15.0 – 17.3.1**（TrollStore 覆盖 iOS 15.0 – 17.0；iOS 17.0.1 – 17.3.1 需配合上述越狱环境中的 TrollStore Lite）
 - **支持架构**：`arm64`（兼容 A12 及以上的 arm64e 设备）
 - **系统限制**：iOS 17.4 及以上系统改变了定位模拟机制，本工具不适用
@@ -82,7 +82,7 @@ iOS 17.0 – 17.3.1 是一段特殊的系统空窗期：
 - **新方式尚未提供**：17.4 才引入新的本机隧道机制，17.0 – 17.3.1 还不具备该能力；
 - **本机直通是唯一可行路径**：这一区间要在手机上实现整机级模拟，只能依靠系统级定位模拟权限直接向 `locationd` 提供坐标。
 
-SpotHere 正是面向这一机制设计：iOS 15.0 – 17.0 可直接用 TrollStore 安装，iOS 17.0.1 – 17.3.1 配合 Dopamine 无根 / RootHide 或 Relaxin RootHide 越狱内的 TrollStore Lite 安装即可生效，**无需连接电脑、无需配对文件、无需挂载开发者镜像，也不注入微信或地图等第三方 App 进程**。
+SpotHere 正是面向这一机制设计：iOS 15.0 – 17.0 可直接用 TrollStore 安装，iOS 17.0.1 – 17.3.1 配合 Dopamine rootless（无根）/ Dopamine RootHide（隐根）或 Relaxin RootHide（隐根）越狱内的 TrollStore Lite 安装即可生效，**无需连接电脑、无需配对文件、无需挂载开发者镜像，也不注入微信或地图等第三方 App 进程**。
 
 ---
 
